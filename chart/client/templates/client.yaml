@@ -1,0 +1,39 @@
+{{- $connection := include "cache-client.connection" . -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-connection
+data: {{ $connection }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-client
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name | quote }}
+      app.kubernetes.io/component: client
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: {{ .Release.Name | quote }}
+        app.kubernetes.io/component: client
+      annotations:
+        checksum/connection: {{ $connection | sha256sum | quote }}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: client
+          image: redis:7.4-alpine
+          command: [sh, -c]
+          args:
+            - |
+              while true; do
+                redis-cli -h "$REDIS_HOST" -p "$REDIS_PORT" PING
+                sleep 10
+              done
+          envFrom:
+            - configMapRef:
+                name: {{ .Release.Name }}-connection

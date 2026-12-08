@@ -1,0 +1,6 @@
+dependencies:
+- name: redis-backend
+  repository: file://../../dependency-src/redis-backend
+  version: 0.1.0
+digest: sha256:9ddce076f1b5708c5d97d402cd2d61f179a529c24ccb9ae0526d3d356d7b7253
+generated: "2026-12-08T14:35:46.426038-08:00"

@@ -1,0 +1,5 @@
+cache:
+  enabled: false
+external:
+  host: cache.example.invalid
+  port: 6380

@@ -1,0 +1,11 @@
+apiVersion: v2
+name: cache-client
+version: 0.1.0
+type: application
+description: A demo Redis client with a bundled or external backend
+dependencies:
+  - name: redis-backend
+    alias: cache
+    version: 0.1.0
+    repository: file://../../dependency-src/redis-backend
+    condition: cache.enabled
